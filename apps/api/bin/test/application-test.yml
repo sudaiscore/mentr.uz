@@ -1,0 +1,44 @@
+spring:
+  # ── H2 in-memory database for Spring context tests ────────────────────────
+  # MODE=PostgreSQL enables PostgreSQL-compatible syntax in H2.
+  # NON_KEYWORDS prevents H2 from treating 'user_role' (our enum name) as reserved.
+  # Hibernate maps @Enumerated(STRING) to VARCHAR in H2, which works perfectly.
+  datasource:
+    url: >
+      jdbc:h2:mem:mentr_test;
+      DB_CLOSE_DELAY=-1;
+      MODE=PostgreSQL;
+      DEFAULT_NULL_ORDERING=HIGH;
+      NON_KEYWORDS=user_role,teacher,parent,student
+    username: sa
+    password:
+    driver-class-name: org.h2.Driver
+
+  jpa:
+    hibernate:
+      # create-drop: Hibernate creates schema from entities, drops on exit.
+      # columnDefinition hints like "user_role" are ignored by H2.
+      ddl-auto: create-drop
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.H2Dialect
+    show-sql: false
+
+  flyway:
+    # Flyway disabled in tests — Hibernate owns the schema via create-drop.
+    # The V2 migration uses PostgreSQL-specific CREATE TYPE which H2 can't run.
+    enabled: false
+
+# ── JWT secret for context tests (satisfies @Value binding) ─────────────────
+app:
+  jwt:
+    secret: test-secret-this-must-be-at-least-32-characters!!
+    access-token-expiry-ms: 900000
+    refresh-token-expiry-ms: 604800000
+  cors:
+    allowed-origins: http://localhost:3000
+
+logging:
+  level:
+    root: WARN
+    uz.mentr: DEBUG

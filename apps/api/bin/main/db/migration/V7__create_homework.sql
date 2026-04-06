@@ -1,0 +1,17 @@
+-- ============================================================
+-- V7 — SUPERSEDED
+-- ============================================================
+-- This file originally contained both uploaded_files and homework tables.
+-- It has been split into:
+--   V7__create_uploaded_files.sql  — infrastructure (uploaded_files table)
+--   V8__create_homework.sql        — homework feature tables
+--
+-- NOTE: Since Flyway resolves migrations by version number derived from
+-- the filename prefix (V7), having TWO files with the same version prefix
+-- would cause a conflict. This file intentionally contains no DDL —
+-- all statements have been moved to the two files above.
+--
+-- If this placeholder causes a Flyway "duplicate version" error in your
+-- environment, delete this file. The split into V7__create_uploaded_files.sql
+-- and V8__create_homework.sql is the canonical migration chain.
+-- ============================================================

@@ -1,0 +1,24 @@
+-- ====================================================================
+-- V1 — Initial schema placeholder
+-- ====================================================================
+-- This migration exists to initialize Flyway's schema_history table
+-- and serve as the base for all future migrations.
+--
+-- TODO: Replace this with the real initial schema when domain models
+--       are designed. Suggested first tables to add here:
+--         - users
+--         - teacher_profiles
+--         - refresh_tokens
+--
+-- Convention for subsequent migrations:
+--   V2__create_teachers.sql
+--   V3__create_students.sql
+--   V4__create_groups.sql
+--   ... etc.
+--
+-- All tables should include: id (UUID), created_at, updated_at
+-- All tenant-bound tables must include: teacher_id (FK to teacher_profiles)
+-- ====================================================================
+
+-- Example base types (uncomment when ready):
+-- CREATE TYPE user_role AS ENUM ('TEACHER', 'PARENT', 'STUDENT', 'ADMIN');

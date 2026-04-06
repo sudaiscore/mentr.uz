@@ -1,0 +1,26 @@
+{
+  "name": "mentr-uz",
+  "version": "0.1.0",
+  "private": true,
+  "description": "mentr.uz — Multi-tenant CRM platform for tutors",
+  "scripts": {
+    "dev:web": "pnpm --filter web dev",
+    "build:web": "pnpm --filter web build",
+    "lint:web": "pnpm --filter web lint",
+    "typecheck:web": "pnpm --filter web typecheck",
+    "dev:api": "node ./scripts/run-api.cjs bootRun",
+    "build:api": "node ./scripts/run-api.cjs build",
+    "test:api": "node ./scripts/run-api.cjs test",
+    "db:up": "docker compose up -d postgres",
+    "db:down": "docker compose down",
+    "db:logs": "docker compose logs -f postgres",
+    "staging:up": "docker compose --env-file .env.staging -f docker-compose.staging.yml up -d --build",
+    "staging:down": "docker compose --env-file .env.staging -f docker-compose.staging.yml down",
+    "staging:logs": "docker compose --env-file .env.staging -f docker-compose.staging.yml logs -f"
+  },
+  "engines": {
+    "node": ">=20.0.0",
+    "pnpm": ">=9.0.0"
+  },
+  "packageManager": "pnpm@9.0.0"
+}

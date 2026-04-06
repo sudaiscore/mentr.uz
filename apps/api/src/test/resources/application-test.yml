@@ -1,0 +1,35 @@
+spring:
+  # ── H2 in-memory database for Spring context tests ────────────────────────
+  # MODE=PostgreSQL enables PostgreSQL-compatible syntax in H2.
+  # INIT boots a small compatibility script so Hibernate can understand
+  # PostgreSQL-specific column definitions such as TIMESTAMPTZ / jsonb / enum domains.
+  datasource:
+    url: jdbc:h2:mem:mentr_test;DB_CLOSE_DELAY=-1;MODE=PostgreSQL;DEFAULT_NULL_ORDERING=HIGH;NON_KEYWORDS=user_role,teacher,parent,student;INIT=RUNSCRIPT FROM 'classpath:h2-init.sql'
+    username: sa
+    password:
+    driver-class-name: org.h2.Driver
+
+  jpa:
+    hibernate:
+      ddl-auto: create-drop
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.H2Dialect
+    show-sql: false
+
+  flyway:
+    enabled: false
+
+# ── JWT secret for context tests (satisfies @Value binding) ─────────────────
+app:
+  jwt:
+    secret: test-secret-this-must-be-at-least-32-characters!!
+    access-token-expiry-ms: 900000
+    refresh-token-expiry-ms: 604800000
+  cors:
+    allowed-origins: http://localhost:3000
+
+logging:
+  level:
+    root: WARN
+    uz.mentr: DEBUG

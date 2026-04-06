@@ -1,0 +1,24 @@
+package uz.mentr.api.upload.dto;
+
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.Positive;
+import lombok.Data;
+import uz.mentr.api.upload.UploadedFileOwnerType;
+
+@Data
+public class CreateUploadUrlRequest {
+
+    @NotBlank
+    private String originalName;
+
+    @NotBlank
+    private String mimeType;
+
+    @NotNull
+    @Positive
+    private Long fileSize;
+
+    @NotNull
+    private UploadedFileOwnerType ownerType;
+}
